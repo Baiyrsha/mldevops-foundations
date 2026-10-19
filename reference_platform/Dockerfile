@@ -1,4 +1,7 @@
-FROM --platform=linux/arm64 python:3.10-slim
+# Базовый образ. Платформа (linux/arm64) закрепляется в docker-compose.yml (platform:),
+# поэтому здесь её не хардкодим — так образ собирается и под amd64 для локальной отладки,
+# и под arm64 для аудита на Apple Silicon.
+FROM python:3.10-slim
 
 ENV PYTHONDONTWRITEBYTECODE=1 \
     PYTHONUNBUFFERED=1 \

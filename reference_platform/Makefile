@@ -29,9 +29,11 @@ quantize:
 	python serving/export/quantize_resnet_int8.py
 
 bench:
+	python serving/export/download_benchset.py
+	python serving/export/quantize_resnet_int8.py
 	python serving/export/bench_resnet.py
 
-bench-local: export-onnx quantize bench
+bench-local: export-onnx bench
 
 clean:
 	docker compose down -v
