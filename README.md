@@ -33,10 +33,10 @@ source .env/bin/activate
 pip install -r requirements-export.txt
 
 # 2) Подготовить фиксированный набор изображений (>=300 реальных фото) и экспортировать модели
-python serving/export/download_benchset.py
-python serving/export/export_resnet50.py      # fp32 -> models/resnet50/1.0.0/
-python serving/export/export_yolov8n.py       # -> models/yolov8n/1.0.0/
-python serving/export/quantize_resnet_int8.py # int8 -> models/resnet50/1.1.0-int8/
+python3 serving/export/download_benchset.py
+python3 serving/export/export_resnet50.py      # fp32 -> models/resnet50/1.0.0/
+python3 serving/export/export_yolov8n.py       # -> models/yolov8n/1.0.0/
+python3 serving/export/quantize_resnet_int8.py # int8 -> models/resnet50/1.1.0-int8/
 
 # 3) Поднять стек (service + Prometheus + Grafana), платформа linux/arm64
 make run && sleep 30
