@@ -7,7 +7,10 @@ ENV PYTHONDONTWRITEBYTECODE=1 \
     PYTHONUNBUFFERED=1 \
     PIP_NO_CACHE_DIR=1
 
-RUN apt-get update && apt-get install -y --no-install-recommends \
+RUN printf 'Acquire::Retries "5";\n' > /etc/apt/apt.conf.d/80-retries \
+    && (sed -i 's|http://deb.debian.org|https://deb.debian.org|g' /etc/apt/sources.list.d/debian.sources \
+        || sed -i 's|http://deb.debian.org|https://deb.debian.org|g' /etc/apt/sources.list) \
+    && apt-get update && apt-get install -y --no-install-recommends \
     curl \
     libglib2.0-0 \
     libsm6 \
