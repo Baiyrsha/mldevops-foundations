@@ -27,7 +27,8 @@ FastAPI + ONNX Runtime, семантический registry с runtime-switch, �
 
 ```bash
 git clone <repo-url> && cd mldevops-foundations
-
+python3 -m venv .env
+source .env/bin/activate
 # 1) Зависимости для экспорта моделей (torch/ultralytics — только локально, не в контейнер)
 pip install -r requirements-export.txt
 
