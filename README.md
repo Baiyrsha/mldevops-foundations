@@ -46,7 +46,11 @@ curl http://localhost:8000/health
 curl http://localhost:8000/models
 ```
 
-Сервис: http://localhost:8000 (Swagger: `/docs`) · Prometheus: http://localhost:9090 · Grafana: http://localhost:3000 (admin/admin)
+Сервис: http://localhost:8000 (Swagger: `/docs`) · 
+http://localhost:8000/models
+http://localhost:8000/metrics
+http://localhost:8000/docs
+Prometheus: http://localhost:9090 · Grafana: http://localhost:3000 (admin/admin)
 
 ## Makefile
 
